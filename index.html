@@ -43,6 +43,6 @@ for(const [date,items] of grouped){
 }
 list.replaceWith(days);
 document.getElementById('count').textContent=entries.length;
-const cols=document.querySelector('.columns');if(cols)cols.hidden=true;
+const cols=document.querySelector('.columns');if(cols)cols.remove();
 // 새 기록은 날짜별로 01부터 번호를 부여한다. 동일한 번호는 날짜가 다르면 별도 기록으로 취급한다.
 </script></body></html>
