@@ -37,8 +37,9 @@ const grouped=new Map();
 for(const entry of entries){const date=entry.dataset.date;if(!grouped.has(date))grouped.set(date,[]);grouped.get(date).push(entry);}
 const days=document.createElement('div');days.className='days';days.id='days';
 const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el};
+const newestDate=grouped.keys().next().value;
 for(const [date,items] of grouped){
- const group=make('details','day');group.dataset.date=date;group.open=days.childElementCount===0;
+ const group=make('details','day');group.dataset.date=date;group.open=(date===newestDate);
  const summary=make('summary');const time=make('time','day-date',date.replaceAll('-','.'));time.dateTime=date;
  summary.append(time,make('span','day-count',items.length+'개'));group.append(summary);
  const notes=make('ol','notes');notes.append(...items);group.append(notes);days.append(group);
